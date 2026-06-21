@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wtt · 故事叙述</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background-color: #f8f6f1;
+      color: #2e2e2e;
+      line-height: 1.7;
+    }
+
+    /* 深色头图 — 故事感开场 */
+    .hero {
+      background: linear-gradient(145deg, #1f2a3a 0%, #0d1a2b 100%);
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: linear-gradient(to top, #f8f6f1, transparent);
+    }
+
+    .hero p {
+      color: #d9d3c5;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      max-width: 580px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero h1 {
+      color: #efeae0;
+      font-weight: 400;
+      font-size: 2.6rem;
+      letter-spacing: 0.04em;
+      max-width: 700px;
+      line-height: 1.4;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: #a8cba0;
+    }
+
+    /* 浅色正文区 */
+    .content-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+
+    .intro-block {
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .intro-block p {
+      margin-bottom: 1.4rem;
+    }
+
+    .intro-block a {
+      color: #3b6e5e;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.2s;
+    }
+
+    .intro-block a:hover {
+      color: #224d3f;
+      text-decoration-color: #224d3f;
+    }
+
+    /* 特点卡片 — 强调色点缀 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin: 2.8rem 0 3rem;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 1.6rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 1px 4px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease;
+      border: 1px solid #f0ede6;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+      color: #1f2a3a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .feature-card h3 span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #a8cba0;
+      border-radius: 50%;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #4a4a4a;
+      line-height: 1.6;
+    }
+
+    /* 温和结尾 */
+    .closing {
+      margin-top: 2.8rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e2dcd0;
+      font-size: 1rem;
+      color: #5a5a5a;
+    }
+
+    .closing a {
+      color: #3b6e5e;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .closing a:hover {
+      color: #224d3f;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      background: #f0ece4;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0;
+    }
+
+    .faq-mini summary {
+      font-weight: 500;
+      color: #1f2a3a;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.2rem 0;
+    }
+
+    .faq-mini p {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      color: #3e3e3e;
+    }
+
+    /* 响应式 */
+    @media (max-width: 720px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .content-wrapper {
+        padding: 2rem 1.5rem 4rem;
+      }
+
+      .faq-mini {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        min-height: 60vh;
+        padding: 3rem 1.5rem;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .feature-card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 深色头图：开场短句 -->
+  <section class="hero">
+    <p>每一段叙述，都有一个安静的起点</p>
+    <h1>关于 <em>wtt</em> —— 关键词背后的主题脉络</h1>
+  </section>
+
+  <!-- 浅色正文区 -->
+  <div class="content-wrapper">
+
+    <!-- 承接段落 -->
+    <div class="intro-block">
+      <p>
+        很多时候，我们以为“wtt”只是一个简短的标识，三个字母背后却容纳了无数条叙事线索。从信息组织到表达逻辑，从结构搭建到内容沉淀，它更像是一种微型的知识单元，一种跨场景的命名方式。如果你留意过，会发现许多概念、项目甚至社区讨论，都在借用类似的缩写来承载主题。
+      </p>
+      <p>
+        在当下的信息环境中，如何让一个简写具备辨识度，同时又不失深度？这背后其实涉及语义排布、语境适配以及长期的运营积累。而<a href="https://page-wtt.com">wtt</a>正是这样一处实践样本——它不是为了被点击而存在，而是作为一个可被持续书写的页面，容纳不同时期的内容思考。
+      </p>
+    </div>
+
+    <!-- 特点列表：四个卡片 -->
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3><span></span> 主题可伸缩</h3>
+        <p>无论是技术笔记、书评札记，还是跨领域观察，wtt 所对应的页面结构都支持从短章到长文的自然过渡，不因篇幅改变核心逻辑。</p>
+      </div>
+      <div class="feature-card">
+        <h3><span></span> 语境优先</h3>
+        <p>每个段落都围绕关键词展开，而不是堆砌标签。强调内容与上下文的关系，让读者在阅读中逐渐理解缩写所指的真实边界。</p>
+      </div>
+      <div class="feature-card">
+        <h3><span></span> 轻量标记</h3>
+        <p>没有复杂的层级嵌套，以平实的段落和列表呈现信息。视觉上留出呼吸感，让注意力集中在内容本身，而非多余的装饰。</p>
+      </div>
+      <div class="feature-card">
+        <h3><span></span> 延续式编辑</h3>
+        <p>页面并非一次性定稿，而是随着理解加深逐步修订。每一轮更新都保留旧版本的痕迹，形成可追溯的叙事脉络。</p>
+      </div>
+    </div>
+
+    <!-- FAQ 摘要（折叠） -->
+    <details class="faq-mini">
+      <summary>关于 wtt 的常见疑问 · 摘要</summary>
+      <p><strong>wtt 是某个项目的缩写吗？</strong> 它可以被理解为“we talk topics”的简写，但更准确的定位是一个主题聚合页面，内容随作者的关注点自然生长，没有固定分类束缚。</p>
+      <p><strong>我可以从中找到什么？</strong> 取决于当前阶段的主题。有时是方法论的梳理，有时是阅读笔记，也可能是某个具体领域的调研片段。页面会通过标题和段落明确告知重点。</p>
+      <p><strong>页面会频繁变化吗？</strong> 不会刻意频繁更新，但每次调整都基于内容逻辑的补充或重组，不会为了变化而变化。</p>
+    </details>
+
+    <!-- 温和结尾 -->
+    <div class="closing">
+      <p>
+        如果你对“wtt”所代表的叙事方式感兴趣，不妨把它当作一个持续演变的文本切片来看待。不需要刻意记住它，只需要在某个需要安静阅读的时刻，想起这个角落。更多关于内容结构与主题拓展的讨论，也可以从 <a href="https://page-wtt.com">wtt</a> 这里开始，慢慢地，自己搭建叙述的秩序。
+      </p>
+      <p style="margin-top: 1.2rem; font-style: italic; color: #7a7a7a;">
+        —— 页面内容保持克制，不承诺答案，只提供一种观察的路径。
+      </p>
+    </div>
+
+  </div>
+
+</body>
+</html>
